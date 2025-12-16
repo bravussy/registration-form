@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        form {
+            max-width: 500px;
+            margin: auto;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 15px;
+        }
+        *{
+            background-color: burlywood;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>User Registration</h1>
+</header>
+
+<main>
+    <form>
+
+        <label>
+            Full Name:
+            <input type="text" name="fullname" required minlength="3">
+        </label>
+
+        <label>
+            Email Address:
+            <input type="email" name="email" required>
+        </label>
+
+        <label>
+            Password:
+            <input type="password" id="password" name="password"
+                   required minlength="8"
+                   pattern="^(?=.*[0-9])(?=.*[\W_]).{8,}$"
+                   title="At least 8 characters, 1 number, and 1 special character">
+        </label>
+
+        <label>
+            Confirm Password:
+            <input type="password" id="confirmPassword" required>
+        </label>
+
+        <label>Gender:</label>
+        <label>
+            <input type="radio" name="gender" value="male" required> Male
+        </label>
+        <label>
+            <input type="radio" name="gender" value="female"> Female
+        </label>
+        <label>
+            <input type="radio" name="gender" value="other"> Other
+        </label>
+
+     
+        <label>
+            Date of Birth:
+            <input type="date" name="dob" id="dob" required>
+        </label>
+
+        <label>
+            Country:
+            <select name="country" required>
+                <option value="">-- Select Country --</option>
+                <option value="philippines">Philippines</option>
+                <option value="japan">Japan</option>
+                <option value="usa">USA</option>
+            </select>
+        </label>
+
+ 
+        <label>
+            <input type="checkbox" required>
+            I agree to the 
+            <a href="terms.html" target="_blank">Terms & Conditions</a>
+        </label>
+
+        <button type="submit">Register</button>
+
+    </form>
+</main>
+
+<footer>
+    <p>&copy; 2025 Registration System</p>
+</footer>
+
+<script>
+
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    confirmPassword.addEventListener("input", function () {
+        if (confirmPassword.value !== password.value) {
+            confirmPassword.setCustomValidity("Passwords do not match");
+        } else {
+            confirmPassword.setCustomValidity("");
+        }
+    });
+
+  
+    const dob = document.getElementById("dob");
+    dob.addEventListener("change", function () {
+        const today = new Date();
+        const birthDate = new Date(dob.value);
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const m = today.getMonth() - birthDate.getMonth();
+
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+
+        if (age < 18) {
+            dob.setCustomValidity("You must be at least 18 years old");
+        } else {
+            dob.setCustomValidity("");
+        }
+    });
+</script>
+
+</body>
+</html>
